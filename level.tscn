@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://7yfvivglhep"]
+
+[ext_resource type="PackedScene" uid="uid://dkkkbf1hgfm6r" path="res://player.tscn" id="1_u52ul"]
+[ext_resource type="Script" uid="uid://db0hwltqpgswn" path="res://land_pad.gd" id="1_vonw3"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_5xgho"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_u52ul"]
+sky_material = SubResource("ProceduralSkyMaterial_5xgho")
+
+[sub_resource type="Environment" id="Environment_vonw3"]
+background_mode = 2
+sky = SubResource("Sky_u52ul")
+glow_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_oi3di"]
+albedo_color = Color(0.50888187, 0.29907143, 0.013976881, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0b4ue"]
+albedo_color = Color(2.5027991e-06, 0.524707, 0.53744566, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_f2txt"]
+albedo_color = Color(0, 0.72685933, 0.20270392, 1)
+
+[node name="Level" type="Node3D" unique_id=1784588658]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=90858825]
+environment = SubResource("Environment_vonw3")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=560870561]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Floor" type="CSGBox3D" parent="." unique_id=2072019453 groups=["Hazard"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -4, 0)
+use_collision = true
+size = Vector3(30, 8, 4)
+material = SubResource("StandardMaterial3D_oi3di")
+
+[node name="LaunchPad" type="CSGBox3D" parent="." unique_id=1318271594]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, 0)
+use_collision = true
+size = Vector3(2, 0.4, 2)
+material = SubResource("StandardMaterial3D_0b4ue")
+
+[node name="LandPad" type="CSGBox3D" parent="." unique_id=1603512657 groups=["Goal"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 0)
+use_collision = true
+size = Vector3(2, 0.4, 2)
+material = SubResource("StandardMaterial3D_f2txt")
+script = ExtResource("1_vonw3")
+file_path = "uid://b3iph8n7u5nvb"
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1265555394]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.8061252, 9.434023)
+
+[node name="Player" parent="." unique_id=154433500 instance=ExtResource("1_u52ul")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 1.3765454, 0)
+axis_lock_linear_z = true
+axis_lock_angular_x = true
+axis_lock_angular_y = true
+contact_monitor = true
+max_contacts_reported = 10
+linear_damp = 1.0
+angular_damp = 3.0
+
+[connection signal="body_entered" from="Player" to="Player" method="_on_body_entered"]
